@@ -1,0 +1,15 @@
+{
+  "name": "حسبة — حاسبة الموظف | HESBA",
+  "short_name": "حسبة",
+  "description": "حاسبة نهاية الخدمة والراتب والتأمينات والإجازات للسعودية ومصر",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f5ec",
+  "theme_color": "#101c31",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
