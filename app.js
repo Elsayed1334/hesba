@@ -529,12 +529,6 @@ function render(){
   if (state.view === 'home') renderHome();
   else if (state.view === 'sources') renderSources();
   else renderCalc(state.view);
-  const f = document.querySelector('footer.net');
-  if (f) f.innerHTML = '<b>'+L('شبكة إتقان','Itqan network')+'</b>'+
-    ['<a href="https://itqan-ifrs.com/">IFRS</a>','<a href="https://elsayed1334.github.io/zomala/">SOCPA</a>',
-     '<a href="https://elsayed1334.github.io/itqan-quiz/">Quiz</a>','<a href="https://elsayed1334.github.io/mizan/">Mizan</a>',
-     '<a href="https://elsayed1334.github.io/rafiq/">Rafiq</a>','<a href="https://elsayed1334.github.io/wazaef/">MIHNA</a>',
-     '<a href="https://elsayed1334.github.io/itqan-net/">'+L('كل المواقع','All sites')+'</a>'].join('<span style="color:#c9a22788">·</span>');
 }
 $('#langBtn').onclick = () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; render(); };
 render();
