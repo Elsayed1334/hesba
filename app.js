@@ -15,6 +15,7 @@ const T = {
         neterr:'Enter amounts as numbers.', zero:'Enter an amount greater than zero.',
         cur_sar:'Saudi riyal', cur_egp:'Egyptian pound', day:'day', month:'month' }
 };
+const HERO={ar:'كل فلوسك وحقوقك في مكان واحد: <b>نهاية الخدمة، الراتب الصافي، التأمينات، الإجازات، البدلات، العمل الإضافي، وحقوقك عند الاستقالة</b> — للسعودية ومصر، عربي وإنجليزي، وكل رقم مربوط بنص القانون ومصدره الرسمي وتاريخ مراجعته.',en:'All your money and rights in one place: <b>end of service, net salary, insurance, leave, allowances, overtime and your rights on resignation</b> — for Saudi Arabia and Egypt, in Arabic and English, with every number tied to the law text and its official source.'};
 const t = k => T[state.lang][k];
 const L = (ar, en) => state.lang === 'ar' ? ar : en;
 const fmt = n => (isFinite(n) ? n : 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -520,6 +521,10 @@ function render(){
   document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
   document.documentElement.setAttribute('data-lang', state.lang);
   $('#langBtn').textContent = state.lang === 'ar' ? 'English' : 'العربية';
+  const hp = document.querySelector('.hero'); if (hp) hp.innerHTML = HERO[state.lang];
+  const bs = document.querySelector('.hd h1 small'); if (bs) bs.textContent = state.lang === 'ar' ? 'HESBA · حاسبة الموظف' : 'HESBA · Employee calculator';
+  const fn = document.getElementById('footNote'); if (fn) fn.textContent = state.lang === 'ar' ? 'الموقع مجاني — الحسابات إرشادية وليست استشارة قانونية' : 'Free site — calculations are guidance, not legal advice';
+  document.title = state.lang === 'ar' ? 'حسبة — حاسبة الموظف: نهاية الخدمة والراتب والتأمينات | HESBA' : 'HESBA — employee calculator: end of service, salary, insurance';
   renderNav();
   if (state.view === 'home') renderHome();
   else if (state.view === 'sources') renderSources();
