@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hesba.itqan-ifrs.com/sitemap.xml
